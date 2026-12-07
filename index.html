@@ -118,7 +118,6 @@
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
         }
 
-        /* Sliders */
         input[type="range"] {
             -webkit-appearance: none;
             background: transparent;
@@ -153,115 +152,113 @@
     <!-- Toast Notificaties -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none"></div>
 
-    <!-- ============================================================
-         PUBLIEKE DEMO-MODUS BANNER (BOVENAAN)
-         ============================================================ -->
+    <!-- PUBLIEKE DEMO-MODUS BANNER -->
     <div id="demoModeBanner" class="border-b mw-divider bg-indigo-500/[0.07] dark:bg-indigo-500/[0.08]">
         <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs">
             <div class="flex items-center gap-2 text-main">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-500 dark:text-indigo-400 shrink-0">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-500 dark:text-indigo-400 shrink-0 whitespace-nowrap">
                     Demo-modus
                 </span>
                 <span class="text-sub">
-                    <strong class="text-main font-semibold">Voorbeeldportefeuille</strong> — Upload je eigen DEGIRO CSV of start met een lege portefeuille (100% lokaal opgeslagen in je browser).
+                    <strong class="text-main font-semibold">Voorbeeldportefeuille</strong> — Upload je eigen DEGIRO CSV (Rekening- of Transactieoverzicht) of start leeg.
                 </span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <button onclick="switchMainTab('settings')" class="px-2.5 py-1 rounded-lg font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors cursor-pointer">
+                <button onclick="switchMainTab('settings')" class="h-7 px-3 rounded-lg font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors cursor-pointer whitespace-nowrap inline-flex items-center">
                     Eigen CSV / Data laden
                 </button>
-                <button onclick="clearAllTransactions()" class="px-2.5 py-1 rounded-lg font-semibold mw-subcard text-sub hover:text-main transition-colors cursor-pointer">
+                <button onclick="clearAllTransactions()" class="h-7 px-3 rounded-lg font-semibold mw-subcard text-sub hover:text-main transition-colors cursor-pointer whitespace-nowrap inline-flex items-center">
                     Start leeg
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ============================================================
-         HOOFDCONTAINER
-         ============================================================ -->
+    <!-- HOOFDCONTAINER -->
     <div class="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6 flex-1">
 
-        <!-- TOP NAVIGATIEBALK -->
-        <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <!-- Merk & Status -->
-            <div class="flex items-center justify-between">
+        <!-- TOP NAVIGATIEBALK (STRAK OP 1 LIJN, GELIJKE KNOPHOOGTES) -->
+        <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+            <!-- Links: Merk & Status -->
+            <div class="flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-sm shrink-0">
                         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
                         </svg>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="text-base sm:text-lg font-bold tracking-tight text-main">RiskTracker</h1>
-                            <span id="liveIndicator" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                            <h1 class="text-base sm:text-lg font-bold tracking-tight text-main whitespace-nowrap">RiskTracker</h1>
+                            <span id="liveIndicator" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 whitespace-nowrap">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                                 <span id="liveIndicatorText">Live</span>
                             </span>
                         </div>
-                        <p class="text-[11px] text-dim hidden sm:block">DEGIRO &amp; Crypto • 0–1 Risk Metrics &amp; Dividend Command Center</p>
+                        <p class="text-[11px] text-dim hidden xl:block whitespace-nowrap">DEGIRO &amp; Crypto • 0–1 Risk Metrics &amp; Dividend Command Center</p>
                     </div>
                 </div>
 
-                <!-- Mobiele Acties rechts -->
-                <div class="flex md:hidden items-center gap-1.5">
-                    <button onclick="togglePrivacyMode()" class="privacyToggleBtn px-2.5 py-2 rounded-xl mw-subcard text-sub hover:text-main transition-colors cursor-pointer flex items-center gap-1 text-xs font-semibold" title="Verberg of toon bedragen">
-                        <svg class="w-4 h-4 privacyEyeOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                        <svg class="w-4 h-4 privacyEyeClosed hidden text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+                <!-- Mobiele Acties rechts (< lg) -->
+                <div class="flex lg:hidden items-center gap-2 shrink-0">
+                    <button onclick="togglePrivacyMode()" class="privacyToggleBtn h-9 px-3 rounded-xl mw-subcard text-sub hover:text-main transition-colors cursor-pointer inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap" title="Verberg of toon bedragen">
+                        <svg class="w-4 h-4 privacyEyeOpen shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        <svg class="w-4 h-4 privacyEyeClosed hidden text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+                        <span class="privacyLabelText hidden sm:inline">Verberg bedragen</span>
                     </button>
-                    <button onclick="toggleThemeMode()" class="themeToggleBtn p-2 rounded-xl mw-subcard text-sub hover:text-main transition-colors cursor-pointer" title="Wissel licht/donker thema">
+                    <button onclick="toggleThemeMode()" class="themeToggleBtn w-9 h-9 rounded-xl mw-subcard text-sub hover:text-main transition-colors cursor-pointer inline-flex items-center justify-center shrink-0" title="Wissel licht/donker thema">
                         <svg class="w-4 h-4 themeSunIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                         <svg class="w-4 h-4 themeMoonIcon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                    <button onclick="quickAddTx()" class="h-9 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap inline-flex items-center">
+                        + Transactie
                     </button>
                 </div>
             </div>
 
-            <!-- Rustige 4-Tab Segmented Pill Navigatie -->
-            <nav class="flex flex-wrap items-center mw-subcard p-1 self-start md:self-auto" aria-label="Hoofdnavigatie">
-                <button id="tabBtnCommand" onclick="switchMainTab('command')" class="px-3.5 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm">
+            <!-- Midden: 4-Tab Segmented Pill Navigatie (altijd op 1 lijn) -->
+            <nav class="inline-flex items-center mw-subcard p-1 overflow-x-auto max-w-full shrink-0" aria-label="Hoofdnavigatie">
+                <button id="tabBtnCommand" onclick="switchMainTab('command')" class="h-8 px-3.5 rounded-[9px] text-xs font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm whitespace-nowrap inline-flex items-center">
                     Command Center
                 </button>
-                <button id="tabBtnOverview" onclick="switchMainTab('overview')" class="px-3.5 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-semibold transition-all cursor-pointer text-sub hover:text-main">
+                <button id="tabBtnOverview" onclick="switchMainTab('overview')" class="h-8 px-3.5 rounded-[9px] text-xs font-semibold transition-all cursor-pointer text-sub hover:text-main whitespace-nowrap inline-flex items-center">
                     Portefeuille
                 </button>
-                <button id="tabBtnBtcLab" onclick="switchMainTab('btclab')" class="px-3.5 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-semibold transition-all cursor-pointer text-sub hover:text-main">
+                <button id="tabBtnBtcLab" onclick="switchMainTab('btclab')" class="h-8 px-3.5 rounded-[9px] text-xs font-semibold transition-all cursor-pointer text-sub hover:text-main whitespace-nowrap inline-flex items-center">
                     BTC Risk Lab
                 </button>
-                <button id="tabBtnSettings" onclick="switchMainTab('settings')" class="px-3.5 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-semibold transition-all cursor-pointer text-sub hover:text-main flex items-center gap-1.5">
+                <button id="tabBtnSettings" onclick="switchMainTab('settings')" class="h-8 px-3.5 rounded-[9px] text-xs font-semibold transition-all cursor-pointer text-sub hover:text-main whitespace-nowrap inline-flex items-center gap-1.5">
                     <span>Import &amp; Backup</span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
                 </button>
             </nav>
 
-            <!-- Desktop Acties rechts -->
-            <div class="hidden md:flex items-center gap-2">
-                <button onclick="togglePrivacyMode()" class="privacyToggleBtn px-3 py-1.5 rounded-xl mw-subcard text-xs font-medium text-sub hover:text-main transition-colors cursor-pointer flex items-center gap-1.5" title="Maskeer alle eurobedragen">
-                    <svg class="w-3.5 h-3.5 privacyEyeOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                    <svg class="w-3.5 h-3.5 privacyEyeClosed hidden text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+            <!-- Rechts: Desktop Acties (exacte h-9 hoogte & 1 regel) -->
+            <div class="hidden lg:flex items-center gap-2 shrink-0">
+                <button onclick="togglePrivacyMode()" class="privacyToggleBtn h-9 px-3.5 rounded-xl mw-subcard text-xs font-medium text-sub hover:text-main transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap" title="Maskeer alle eurobedragen">
+                    <svg class="w-3.5 h-3.5 privacyEyeOpen shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    <svg class="w-3.5 h-3.5 privacyEyeClosed hidden text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
                     <span class="privacyLabelText">Verberg bedragen</span>
                 </button>
 
-                <button onclick="toggleThemeMode()" class="themeToggleBtn p-2 rounded-xl mw-subcard text-sub hover:text-main transition-colors cursor-pointer" title="Wissel tussen Linear Dark en Moneywolf Light">
+                <button onclick="toggleThemeMode()" class="themeToggleBtn w-9 h-9 rounded-xl mw-subcard text-sub hover:text-main transition-colors cursor-pointer inline-flex items-center justify-center shrink-0" title="Wissel tussen Linear Dark en Moneywolf Light">
                     <svg class="w-4 h-4 themeSunIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                     <svg class="w-4 h-4 themeMoonIcon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                 </button>
 
-                <button onclick="quickAddTx()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer">
-                    + Transactie
+                <button onclick="quickAddTx()" class="h-9 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5">
+                    <span>+</span>
+                    <span>Transactie</span>
                 </button>
             </div>
         </header>
 
         <!-- ============================================================
-             TAB 1: COMMAND CENTER (OVERZICHTSPAGINA + 2x2 BENTO + PDT)
+             TAB 1: COMMAND CENTER
              ============================================================ -->
         <section id="viewCommand" class="space-y-6">
-
-            <!-- HERO VERMOGENSSECTIE (Asymmetrisch 2-koloms ontwerp) -->
             <div class="mw-hero-card p-5 sm:p-7">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                    <!-- Linkerkolom (5 cols): Vermogen, Nettorendement & Kernindicatoren -->
                     <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
                         <div>
                             <div class="flex items-center justify-between">
@@ -269,12 +266,10 @@
                                 <span id="lastTickTime" class="text-[11px] font-mono text-dim tabular-nums">—</span>
                             </div>
 
-                            <!-- Groot Hero Bedrag -->
                             <div id="heroTotalValue" class="mt-2 text-4xl sm:text-[46px] font-extrabold tracking-[-0.03em] text-main tabular-nums leading-none">
                                 —
                             </div>
 
-                            <!-- Nettorendement Pil + Netto Inleg -->
                             <div class="mt-3.5 flex flex-wrap items-center gap-2.5">
                                 <span id="heroReturnPill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums bg-emerald-500/12 text-emerald-500 dark:text-emerald-400">
                                     —
@@ -285,7 +280,6 @@
                             </div>
                         </div>
 
-                        <!-- 3-delige Sub-strip (Portfolio Risk, Box 3 Peildatum, Dividend) -->
                         <div class="grid grid-cols-3 gap-3 pt-5 border-t mw-divider">
                             <div>
                                 <div class="text-[11px] font-medium text-dim">Portfolio Risk</div>
@@ -307,7 +301,6 @@
                         </div>
                     </div>
 
-                    <!-- Rechterkolom (7 cols): Vermogensgroei vs. Netto Inleg Lijngrafiek -->
                     <div class="lg:col-span-7 flex flex-col">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <div class="flex items-center gap-4 text-xs text-sub">
@@ -327,10 +320,8 @@
                 </div>
             </div>
 
-            <!-- 2x2 BENTO-GRID (SNELKOPPELINGEN & KERNINZICHTEN) -->
+            <!-- 2x2 BENTO-GRID -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-
-                <!-- Bento Kaart 1: Portefeuille & Rebalance -->
                 <div onclick="switchMainTab('overview')" class="mw-card p-5 sm:p-6 cursor-pointer hover:border-indigo-500/40 transition-all group flex flex-col justify-between space-y-4">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3">
@@ -342,11 +333,10 @@
                                 <p class="text-xs text-sub">Huidige spreiding &amp; bijkoopadvies</p>
                             </div>
                         </div>
-                        <span class="text-xs font-semibold text-indigo-500 group-hover:translate-x-0.5 transition-transform">Open →</span>
+                        <span class="text-xs font-semibold text-indigo-500 group-hover:translate-x-0.5 transition-transform whitespace-nowrap">Open →</span>
                     </div>
 
                     <div class="space-y-2.5">
-                        <!-- Gestapelde Mini-balk ETF / Aandelen / Crypto -->
                         <div class="w-full h-2.5 rounded-full bg-zinc-500/15 overflow-hidden flex">
                             <div id="bentoAllocBar-ETF" class="bg-indigo-500 h-full transition-all duration-300" style="width: 34%;"></div>
                             <div id="bentoAllocBar-STOCK" class="bg-sky-500 h-full transition-all duration-300" style="width: 33%;"></div>
@@ -365,7 +355,6 @@
                     </div>
                 </div>
 
-                <!-- Bento Kaart 2: Risk Radar (Aandelen & Crypto) -->
                 <div onclick="switchMainTab('btclab')" class="mw-card p-5 sm:p-6 cursor-pointer hover:border-indigo-500/40 transition-all group flex flex-col justify-between space-y-4">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3">
@@ -377,7 +366,7 @@
                                 <p class="text-xs text-sub">Koopkansen &amp; oververhitte posities (0–1)</p>
                             </div>
                         </div>
-                        <span class="text-xs font-semibold text-indigo-500 group-hover:translate-x-0.5 transition-transform">BTC Lab →</span>
+                        <span class="text-xs font-semibold text-indigo-500 group-hover:translate-x-0.5 transition-transform whitespace-nowrap">BTC Lab →</span>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
@@ -397,7 +386,6 @@
                     </div>
                 </div>
 
-                <!-- Bento Kaart 3: Dividend & Passief Inkomen (PDT) -->
                 <div onclick="scrollToPdtPanel('dividend')" class="mw-card p-5 sm:p-6 cursor-pointer hover:border-indigo-500/40 transition-all group flex flex-col justify-between space-y-4">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3">
@@ -409,7 +397,7 @@
                                 <p class="text-xs text-sub">Verwachte cashflow &amp; Yield on Cost</p>
                             </div>
                         </div>
-                        <span class="text-xs font-semibold text-indigo-500 group-hover:translate-x-0.5 transition-transform">Details ↓</span>
+                        <span class="text-xs font-semibold text-indigo-500 group-hover:translate-x-0.5 transition-transform whitespace-nowrap">Details ↓</span>
                     </div>
 
                     <div class="grid grid-cols-3 gap-2 tabular-nums">
@@ -433,7 +421,6 @@
                     </div>
                 </div>
 
-                <!-- Bento Kaart 4: Nettorendement, Kosten & Vermogensdoel (PDT) -->
                 <div onclick="scrollToPdtPanel('goal')" class="mw-card p-5 sm:p-6 cursor-pointer hover:border-indigo-500/40 transition-all group flex flex-col justify-between space-y-4">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3">
@@ -445,7 +432,7 @@
                                 <p class="text-xs text-sub">Voortgang vrijheidsdoel &amp; brokerkosten</p>
                             </div>
                         </div>
-                        <span class="text-xs font-semibold text-indigo-500 group-hover:translate-x-0.5 transition-transform">Aanpassen ↓</span>
+                        <span class="text-xs font-semibold text-indigo-500 group-hover:translate-x-0.5 transition-transform whitespace-nowrap">Aanpassen ↓</span>
                     </div>
 
                     <div class="space-y-2">
@@ -465,17 +452,15 @@
                 </div>
             </div>
 
-            <!-- PDT PANEL: DIVIDEND, VERBORGEN KOSTEN & VERMOGENSDOEL -->
+            <!-- PDT PANEL -->
             <div id="pdtAnalyticsSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-                <!-- Linkerkolom (7 cols): Dividend & Yield on Cost Overzicht -->
                 <div class="lg:col-span-7 mw-card p-5 sm:p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3.5 border-b mw-divider">
                         <div>
                             <h3 class="text-[15px] font-bold text-main">Dividend &amp; Yield on Cost (YoC) per Positie</h3>
                             <p class="text-xs text-sub">Jaarlijks dividendrendement afgezet tegen jouw eigen aankoopprijs (YoC) en actuele koers.</p>
                         </div>
-                        <button onclick="openDividendEntry()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/12 text-emerald-500 hover:bg-emerald-500/20 cursor-pointer shrink-0 self-start">
+                        <button onclick="openDividendEntry()" class="h-8 px-3 rounded-xl text-xs font-semibold bg-emerald-500/12 text-emerald-500 hover:bg-emerald-500/20 cursor-pointer shrink-0 self-start whitespace-nowrap inline-flex items-center">
                             + Dividend boeken
                         </button>
                     </div>
@@ -495,9 +480,7 @@
                     </div>
                 </div>
 
-                <!-- Rechterkolom (5 cols): Nettorendement Breakdown & Vermogensdoel Calculator -->
                 <div class="lg:col-span-5 space-y-6">
-                    <!-- Nettorendement & Kosten Breakdown -->
                     <div class="mw-card p-5 sm:p-6 space-y-3.5">
                         <div class="pb-2.5 border-b mw-divider">
                             <h3 class="text-[15px] font-bold text-main">Echt Nettorendement Breakdown</h3>
@@ -528,7 +511,6 @@
                         </div>
                     </div>
 
-                    <!-- Vermogensdoel (FIRE / Vrijheidsmeter) -->
                     <div id="wealthGoalCard" class="mw-card p-5 sm:p-6 space-y-4">
                         <div class="pb-2.5 border-b mw-divider">
                             <h3 class="text-[15px] font-bold text-main">Vermogensdoel &amp; Prognose</h3>
@@ -565,55 +547,50 @@
         </section>
 
         <!-- ============================================================
-             TAB 2: PORTEFEUILLE (REBALANCE PLANNER + MASTER-DETAIL + TABEL)
+             TAB 2: PORTEFEUILLE
              ============================================================ -->
         <main id="viewOverview" class="hidden space-y-6">
-
-            <!-- DOEL-ALLOCATIE & REBALANCE PLANNER -->
             <section class="mw-card p-5 sm:p-6 space-y-4">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3.5 border-b mw-divider">
                     <div>
                         <div class="flex items-center gap-2">
                             <h2 class="text-[15px] font-bold text-main">Doel-allocatie &amp; Rebalance Planner</h2>
-                            <span id="allocSumBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/12 text-emerald-500">
+                            <span id="allocSumBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/12 text-emerald-500 whitespace-nowrap">
                                 Som: 100%
                             </span>
-                            <button id="normalizeAllocBtn" onclick="normalizeTargetAllocations()" class="hidden px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-500 hover:bg-amber-500/25 cursor-pointer">
+                            <button id="normalizeAllocBtn" onclick="normalizeTargetAllocations()" class="hidden px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-500 hover:bg-amber-500/25 cursor-pointer whitespace-nowrap">
                                 Normaliseer naar 100%
                             </button>
                         </div>
                         <p class="text-xs text-sub mt-0.5">Stel je streefverdeling in en zie direct waar nieuwe inleg naartoe moet.</p>
                     </div>
 
-                    <!-- Rebalance Modus & Nieuwe Inleg -->
                     <div class="flex flex-wrap items-center gap-2.5">
                         <div class="mw-subcard p-1 flex items-center text-xs">
-                            <button id="rebalModeBuyOnly" onclick="setRebalanceMode('buyOnly')" class="px-2.5 py-1 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer transition-colors">
+                            <button id="rebalModeBuyOnly" onclick="setRebalanceMode('buyOnly')" class="h-7 px-3 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer transition-colors whitespace-nowrap">
                                 Alleen bijkopen
                             </button>
-                            <button id="rebalModeFull" onclick="setRebalanceMode('full')" class="px-2.5 py-1 rounded-lg font-medium text-sub hover:text-main cursor-pointer transition-colors">
+                            <button id="rebalModeFull" onclick="setRebalanceMode('full')" class="h-7 px-3 rounded-lg font-medium text-sub hover:text-main cursor-pointer transition-colors whitespace-nowrap">
                                 Volledig herbalanceren
                             </button>
                         </div>
 
-                        <div id="newDepositWrapper" class="flex items-center gap-2 mw-subcard px-3 py-1.5">
-                            <span class="text-xs text-sub">Nieuwe inleg:</span>
+                        <div id="newDepositWrapper" class="flex items-center gap-2 mw-subcard h-9 px-3">
+                            <span class="text-xs text-sub whitespace-nowrap">Nieuwe inleg:</span>
                             <span class="text-xs font-semibold text-dim">€</span>
                             <input id="rebalanceDepositInput" type="number" min="0" step="50" value="500" oninput="renderAllViews()" class="w-20 bg-transparent text-xs font-mono font-bold text-main focus:outline-none tabular-nums">
                         </div>
                     </div>
                 </div>
 
-                <!-- 3 Categorie Kaarten (ETF's, Aandelen, Crypto) -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <!-- ETF's -->
                     <div class="mw-subcard p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
                                 <span class="text-sm font-bold text-main">ETF's</span>
                             </div>
-                            <span id="allocRebalAction-ETF" class="px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums">—</span>
+                            <span id="allocRebalAction-ETF" class="px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums whitespace-nowrap">—</span>
                         </div>
                         <div class="space-y-1.5">
                             <div class="flex justify-between text-xs tabular-nums">
@@ -630,14 +607,13 @@
                         </div>
                     </div>
 
-                    <!-- Losse Aandelen -->
                     <div class="mw-subcard p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
                                 <span class="text-sm font-bold text-main">Aandelen</span>
                             </div>
-                            <span id="allocRebalAction-STOCK" class="px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums">—</span>
+                            <span id="allocRebalAction-STOCK" class="px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums whitespace-nowrap">—</span>
                         </div>
                         <div class="space-y-1.5">
                             <div class="flex justify-between text-xs tabular-nums">
@@ -654,14 +630,13 @@
                         </div>
                     </div>
 
-                    <!-- Crypto -->
                     <div class="mw-subcard p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                                 <span class="text-sm font-bold text-main">Crypto</span>
                             </div>
-                            <span id="allocRebalAction-CRYPTO" class="px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums">—</span>
+                            <span id="allocRebalAction-CRYPTO" class="px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums whitespace-nowrap">—</span>
                         </div>
                         <div class="space-y-1.5">
                             <div class="flex justify-between text-xs tabular-nums">
@@ -680,10 +655,8 @@
                 </div>
             </section>
 
-            <!-- MASTER-DETAIL: POSITIETABEL (LINKS) & KOERS + RISK GRAFIEK (RECHTS) -->
+            <!-- MASTER-DETAIL -->
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-
-                <!-- Linkerpaneel (7 cols): Rustige Positietabel -->
                 <div class="xl:col-span-7 mw-card p-5 sm:p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b mw-divider">
                         <div>
@@ -691,11 +664,10 @@
                             <p class="text-xs text-sub">Klik op een positie voor jouw koop-/verkoopdots &amp; 0–1 risicohistorie</p>
                         </div>
 
-                        <!-- Filter Pills -->
                         <div class="mw-subcard p-1 flex items-center text-xs self-start">
-                            <button onclick="setPortfolioFilter('all')" id="filter-all" class="px-2.5 py-1 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer">Alles</button>
-                            <button onclick="setPortfolioFilter('DEGIRO')" id="filter-DEGIRO" class="px-2.5 py-1 rounded-lg font-medium text-sub hover:text-main cursor-pointer">DEGIRO</button>
-                            <button onclick="setPortfolioFilter('Crypto')" id="filter-Crypto" class="px-2.5 py-1 rounded-lg font-medium text-sub hover:text-main cursor-pointer">Crypto</button>
+                            <button onclick="setPortfolioFilter('all')" id="filter-all" class="h-7 px-3 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer whitespace-nowrap">Alles</button>
+                            <button onclick="setPortfolioFilter('DEGIRO')" id="filter-DEGIRO" class="h-7 px-3 rounded-lg font-medium text-sub hover:text-main cursor-pointer whitespace-nowrap">DEGIRO</button>
+                            <button onclick="setPortfolioFilter('Crypto')" id="filter-Crypto" class="h-7 px-3 rounded-lg font-medium text-sub hover:text-main cursor-pointer whitespace-nowrap">Crypto</button>
                         </div>
                     </div>
 
@@ -715,40 +687,35 @@
                     </div>
                 </div>
 
-                <!-- Rechterpaneel (5 cols): Geselecteerde Asset Grafiek + 0-1 Risk Score -->
                 <div class="xl:col-span-5 mw-card p-5 sm:p-6 space-y-4">
                     <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b mw-divider">
                         <div>
                             <div class="flex items-center gap-2">
                                 <h2 id="detailAssetTitle" class="text-base font-bold text-main">Bitcoin (BTC)</h2>
-                                <span id="detailAssetSource" class="px-2 py-0.5 rounded-full text-[11px] font-medium mw-subcard text-sub">Crypto</span>
+                                <span id="detailAssetSource" class="px-2 py-0.5 rounded-full text-[11px] font-medium mw-subcard text-sub whitespace-nowrap">Crypto</span>
                             </div>
                             <p id="detailAssetSubtitle" class="text-xs text-sub mt-0.5 tabular-nums">Koers: €0 • Gem. inkoop: €0</p>
                         </div>
 
-                        <!-- Periode Pills -->
                         <div class="mw-subcard p-1 flex items-center text-[11px]">
-                            <button onclick="setPortfolioChartPeriod('1y')" id="pfPeriod-1y" class="px-2 py-1 rounded-md font-medium text-sub hover:text-main cursor-pointer">1J</button>
-                            <button onclick="setPortfolioChartPeriod('3y')" id="pfPeriod-3y" class="px-2 py-1 rounded-md font-medium text-sub hover:text-main cursor-pointer">3J</button>
-                            <button onclick="setPortfolioChartPeriod('all')" id="pfPeriod-all" class="px-2 py-1 rounded-md font-semibold bg-indigo-600 text-white cursor-pointer">Alles</button>
+                            <button onclick="setPortfolioChartPeriod('1y')" id="pfPeriod-1y" class="h-6 px-2.5 rounded-md font-medium text-sub hover:text-main cursor-pointer">1J</button>
+                            <button onclick="setPortfolioChartPeriod('3y')" id="pfPeriod-3y" class="h-6 px-2.5 rounded-md font-medium text-sub hover:text-main cursor-pointer">3J</button>
+                            <button onclick="setPortfolioChartPeriod('all')" id="pfPeriod-all" class="h-6 px-2.5 rounded-md font-semibold bg-indigo-600 text-white cursor-pointer">Alles</button>
                         </div>
                     </div>
 
-                    <!-- Legenda Dots & Actuele Risk Badge -->
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div class="flex items-center gap-3 text-sub">
                             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Koop</span>
                             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Verkoop</span>
                         </div>
-                        <div id="detailAssetRiskBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums">
+                        <div id="detailAssetRiskBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums whitespace-nowrap">
                             Risk: 0.28 • Koopzone
                         </div>
                     </div>
 
-                    <!-- Synchronized Plotly Grafiek (Prijs + Transactie Dots + 0-1 Risk Score) -->
                     <div id="assetDetailChart" class="w-full h-[350px] sm:h-[380px]"></div>
 
-                    <!-- Compacte positie-samenvatting -->
                     <div class="grid grid-cols-3 gap-2.5 pt-3 border-t mw-divider text-center tabular-nums">
                         <div class="mw-subcard p-2.5">
                             <div class="text-[11px] text-dim">Positie</div>
@@ -771,26 +738,22 @@
              TAB 3: BTC COWEN RISK LAB
              ============================================================ -->
         <section id="viewBtcLab" class="hidden space-y-6">
-
-            <!-- Header & 1-Klik Model Schakelaar -->
             <div class="mw-card p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                 <div>
                     <h2 class="text-lg font-bold text-main">Bitcoin Logarithmic Risk Metric Lab</h2>
                     <p class="text-xs text-sub mt-0.5">Genormaliseerde 0.00–1.00 risico-indicator met logaritmische prijsbanden en dynamische DCA-simulatie.</p>
                 </div>
 
-                <!-- 1-Klik Model Schakelaar -->
                 <div class="mw-subcard p-1 flex items-center text-xs self-start lg:self-auto">
-                    <button id="modeCowenBtn" onclick="setBtcLabMode('cowen')" class="px-3.5 py-1.5 rounded-[10px] font-semibold bg-indigo-600 text-white cursor-pointer transition-all">
+                    <button id="modeCowenBtn" onclick="setBtcLabMode('cowen')" class="h-8 px-3.5 rounded-[9px] font-semibold bg-indigo-600 text-white cursor-pointer transition-all whitespace-nowrap">
                         Cowen-stijl (Prijs &amp; Regressie)
                     </button>
-                    <button id="modeHybridBtn" onclick="setBtcLabMode('hybrid')" class="px-3.5 py-1.5 rounded-[10px] font-medium text-sub hover:text-main cursor-pointer transition-all">
+                    <button id="modeHybridBtn" onclick="setBtcLabMode('hybrid')" class="h-8 px-3.5 rounded-[9px] font-medium text-sub hover:text-main cursor-pointer transition-all whitespace-nowrap">
                         Hybride (+ On-chain MVRV)
                     </button>
                 </div>
             </div>
 
-            <!-- 4 Kern-KPI's voor BTC -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
                 <div class="mw-card p-4">
                     <span class="text-[11px] font-medium text-dim uppercase tracking-wider">Actuele BTC Koers</span>
@@ -801,7 +764,7 @@
                     <span class="text-[11px] font-medium text-dim uppercase tracking-wider">Actuele Risk Score</span>
                     <div class="flex items-center gap-2 mt-1">
                         <span id="labCurrentRisk" class="text-xl sm:text-2xl font-extrabold text-main">0.00</span>
-                        <span id="labRiskBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold">Koopzone</span>
+                        <span id="labRiskBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap">Koopzone</span>
                     </div>
                     <div id="labModelTag" class="text-xs text-sub mt-1">Model: Puur Prijs &amp; Tijd</div>
                 </div>
@@ -817,7 +780,6 @@
                 </div>
             </div>
 
-            <!-- Hoofdgrafiek: BTC Koers vs. Risk Score Overlay -->
             <div class="mw-card p-5 sm:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b mw-divider">
                     <div class="flex items-center gap-4 text-xs">
@@ -825,16 +787,14 @@
                         <span class="inline-flex items-center gap-1.5 font-semibold text-amber-500"><span class="w-3 h-0.5 bg-amber-500"></span> 0–1 Risk Score</span>
                     </div>
                     <div class="mw-subcard p-1 flex items-center text-[11px]">
-                        <button onclick="setLabPeriod('all')" id="labPeriod-all" class="px-2.5 py-1 rounded-md font-semibold bg-indigo-600 text-white cursor-pointer">Alles (2014–2026)</button>
-                        <button onclick="setLabPeriod('4y')" id="labPeriod-4y" class="px-2.5 py-1 rounded-md font-medium text-sub hover:text-main cursor-pointer">Laatste Cyclus</button>
+                        <button onclick="setLabPeriod('all')" id="labPeriod-all" class="h-6 px-2.5 rounded-md font-semibold bg-indigo-600 text-white cursor-pointer whitespace-nowrap">Alles (2014–2026)</button>
+                        <button onclick="setLabPeriod('4y')" id="labPeriod-4y" class="h-6 px-2.5 rounded-md font-medium text-sub hover:text-main cursor-pointer whitespace-nowrap">Laatste Cyclus</button>
                     </div>
                 </div>
                 <div id="btcLabMainChart" class="w-full h-[380px] sm:h-[420px]"></div>
             </div>
 
-            <!-- Risk Bands Tabel & Dynamische DCA Simulator -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Risk Bands Tabel -->
                 <div class="lg:col-span-5 mw-card p-5 sm:p-6">
                     <h3 class="text-[15px] font-bold text-main">BTC Risk Bands Prijstabel</h3>
                     <p class="text-xs text-sub mt-0.5 mb-3">Bijbehorende Bitcoin-koersen per risiconiveau vandaag.</p>
@@ -852,12 +812,11 @@
                     </div>
                 </div>
 
-                <!-- Dynamische Risk-Based DCA Simulator -->
                 <div class="lg:col-span-7 mw-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-[15px] font-bold text-main">Dynamische Risk-Based DCA Simulator</h3>
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/12 text-indigo-500">Backtest 2020–2026</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/12 text-indigo-500 whitespace-nowrap">Backtest 2020–2026</span>
                         </div>
                         <p class="text-xs text-sub mt-0.5">Vergelijk vaste wekelijkse DCA met dynamisch bijkopen bij lage risk (&lt; 0.30) en winst nemen bij hoge risk (&gt; 0.70).</p>
                     </div>
@@ -904,12 +863,10 @@
         </section>
 
         <!-- ============================================================
-             TAB 4: IMPORT, BACKUP & TRANSACTIEBEHEER (100% LOKAAL)
+             TAB 4: IMPORT, BACKUP & TRANSACTIEBEHEER
              ============================================================ -->
         <section id="viewSettings" class="hidden space-y-6">
-
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Linkerkolom (6 cols): Handmatige Transactie Invoer -->
                 <div id="manualTxCard" class="lg:col-span-6 mw-card p-5 sm:p-6 space-y-4">
                     <div class="pb-3 border-b mw-divider">
                         <h3 class="text-[15px] font-bold text-main">Transactie of Dividend Toevoegen</h3>
@@ -999,20 +956,18 @@
                         </div>
 
                         <div class="flex justify-end pt-1">
-                            <button id="manualSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer">
+                            <button id="manualSubmitBtn" type="submit" class="h-9 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer whitespace-nowrap">
                                 Transactie Opslaan
                             </button>
                         </div>
                     </form>
                 </div>
 
-                <!-- Rechterkolom (6 cols): DEGIRO CSV Import & Live Koers API -->
                 <div class="lg:col-span-6 space-y-6">
-                    <!-- DEGIRO CSV Import -->
                     <div class="mw-card p-5 sm:p-6 space-y-4">
                         <div class="pb-2 border-b mw-divider">
-                            <h3 class="text-[15px] font-bold text-main">DEGIRO CSV Import (Duplicaat-vrij + Kosten &amp; Dividend)</h3>
-                            <p class="text-xs text-sub mt-0.5">Exporteer in DEGIRO via <strong>Inbox &gt; Transacties &gt; Exporteren &gt; CSV</strong>. Transactiekosten, AutoFX en dividenden worden automatisch herkend.</p>
+                            <h3 class="text-[15px] font-bold text-main">DEGIRO CSV Import (Rekeningoverzicht &amp; Transacties)</h3>
+                            <p class="text-xs text-sub mt-0.5">Sleep jouw DEGIRO <strong>Rekeningoverzicht</strong> of <strong>Transacties</strong> CSV-bestand hierheen. Orders, kosten per Order ID en dividenden worden automatisch verwerkt.</p>
                         </div>
 
                         <div id="csvDropZone" onclick="document.getElementById('csvFileInput').click()" class="border-2 border-dashed mw-divider hover:border-indigo-500 mw-subcard p-7 text-center cursor-pointer transition-colors">
@@ -1023,11 +978,10 @@
                         </div>
                     </div>
 
-                    <!-- Live Koersen & Wisselkoers Instellingen (Zonder externe login) -->
                     <div class="mw-card p-5 sm:p-6 space-y-4">
                         <div class="pb-2 border-b mw-divider">
                             <h3 class="text-[15px] font-bold text-main">Live Koersdata &amp; Wisselkoers</h3>
-                            <p class="text-xs text-sub mt-0.5">Cryptokoersen (BTC, ETH, SOL) verversen elke 30 sec automatisch. Voor live DEGIRO-aandelenkoersen kun je optioneel een gratis Finnhub API-key invullen.</p>
+                            <p class="text-xs text-sub mt-0.5">Cryptokoersen (BTC, ETH, SOL, ADA, XRP, DOT) verversen elke 30 sec automatisch. Voor live aandelenkoersen kun je optioneel een gratis Finnhub API-key invullen.</p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1043,7 +997,7 @@
 
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                             <span class="text-[11px] text-dim">Opgeslagen in lokale browserinstellingen</span>
-                            <button onclick="saveLocalSettings()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">
+                            <button onclick="saveLocalSettings()" class="h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer whitespace-nowrap">
                                 Instellingen Opslaan &amp; Verversen
                             </button>
                         </div>
@@ -1051,7 +1005,6 @@
                 </div>
             </div>
 
-            <!-- Volledig Transactieoverzicht + 1-Klik JSON Backup & Herstel -->
             <div class="mw-card p-5 sm:p-6 space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-3 border-b mw-divider">
                     <div>
@@ -1059,18 +1012,18 @@
                         <p class="text-xs text-sub">Exporteer een JSON-backup om je portefeuille over te zetten tussen MacBook en telefoon, of wis de demo om leeg te starten.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <input id="txSearchInput" type="text" oninput="renderTxHistoryTable()" placeholder="Zoek ticker (BTC, ASML)..." class="mw-input px-3 py-1.5 text-xs sm:w-48">
-                        <button onclick="exportJsonBackup()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/12 text-indigo-400 hover:bg-indigo-500/20 cursor-pointer">
+                        <input id="txSearchInput" type="text" oninput="renderTxHistoryTable()" placeholder="Zoek ticker (BTC, NVDA)..." class="mw-input h-8 px-3 text-xs sm:w-48">
+                        <button onclick="exportJsonBackup()" class="h-8 px-3 rounded-xl text-xs font-semibold bg-indigo-500/12 text-indigo-400 hover:bg-indigo-500/20 cursor-pointer whitespace-nowrap">
                             Export JSON
                         </button>
-                        <button onclick="document.getElementById('jsonBackupInput').click()" class="px-3 py-1.5 rounded-xl text-xs font-semibold mw-subcard text-sub hover:text-main cursor-pointer">
+                        <button onclick="document.getElementById('jsonBackupInput').click()" class="h-8 px-3 rounded-xl text-xs font-semibold mw-subcard text-sub hover:text-main cursor-pointer whitespace-nowrap">
                             Import JSON
                         </button>
                         <input id="jsonBackupInput" type="file" accept=".json,application/json" class="hidden" onchange="importJsonBackup(event)">
-                        <button onclick="resetToDemoData()" class="px-3 py-1.5 rounded-xl text-xs font-medium mw-subcard text-sub hover:text-main cursor-pointer">
+                        <button onclick="resetToDemoData()" class="h-8 px-3 rounded-xl text-xs font-medium mw-subcard text-sub hover:text-main cursor-pointer whitespace-nowrap">
                             Herstel Demo
                         </button>
-                        <button onclick="clearAllTransactions()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/12 text-rose-500 hover:bg-rose-500/20 cursor-pointer">
+                        <button onclick="clearAllTransactions()" class="h-8 px-3 rounded-xl text-xs font-semibold bg-rose-500/12 text-rose-500 hover:bg-rose-500/20 cursor-pointer whitespace-nowrap">
                             Alles wissen
                         </button>
                     </div>
@@ -1096,20 +1049,14 @@
         </section>
     </div>
 
-    <!-- ============================================================
-         SUBTIELE DISCLAIMER FOOTER
-         ============================================================ -->
     <footer class="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-4 border-t mw-divider text-[11px] text-dim flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <p>
             <strong>Disclaimer:</strong> RiskTracker is uitsluitend een analytische portefeuille- en datavisualisatietool. De 0.00–1.00 Risk Metrics en bandbreedtes zijn gebaseerd op historische statistische regressiemodellen en vormen geen persoonlijk financieel of beleggingsadvies.
         </p>
-        <p class="shrink-0">100% lokale opslag • Geen externe tracking</p>
+        <p class="shrink-0 whitespace-nowrap">100% lokale opslag • Geen externe tracking</p>
     </footer>
 
     <script>
-        // ============================================================
-        // 1. CONFIGURATIE, THEMA & LOKALE OPSLAG SLEUTELS
-        // ============================================================
         const LS_TX_KEY = 'risk_tracker_transactions_v2';
         const LS_CUSTOM_ASSETS_KEY = 'risk_tracker_custom_assets_v2';
         const LS_CFG_KEY = 'risk_tracker_local_cfg_v2';
@@ -1120,9 +1067,10 @@
         const LS_IS_DEMO_KEY = 'risk_tracker_is_demo_v1';
 
         let privacyMode = localStorage.getItem(LS_PRIVACY_KEY) === 'true';
-        let isDarkMode = localStorage.getItem(LS_THEME_KEY) !== 'light'; // Standaard Linear Dark
+        let isDarkMode = localStorage.getItem(LS_THEME_KEY) !== 'light';
         let isDemoMode = localStorage.getItem(LS_IS_DEMO_KEY) !== 'false';
         let eurUsdRate = 1.09;
+        let gbpEurRate = 1.19;
         let finnhubApiKey = '';
         let targetAllocations = { ETF: 50, STOCK: 30, CRYPTO: 20 };
         let rebalanceMode = 'buyOnly';
@@ -1132,19 +1080,16 @@
         let transactions = [];
         let selectedTicker = 'BTC';
         let portfolioFilter = 'all';
-        let portfolioSort = { key: 'risk', asc: true };
+        let portfolioSort = { key: 'value', asc: false };
+        let pfChartPeriod = 'all';
         let btcLabMode = 'cowen';
         let labPeriod = 'all';
         let livePriceInterval = null;
 
-        // ============================================================
-        // 2. THEMA, DEMO-BANNER & PRIVACY-MODUS HELPERS
-        // ============================================================
         function applyThemeUIState() {
             const htmlEl = document.documentElement;
             if (isDarkMode) htmlEl.classList.add('dark');
             else htmlEl.classList.remove('dark');
-
             document.querySelectorAll('.themeSunIcon').forEach(el => el.classList.toggle('hidden', !isDarkMode));
             document.querySelectorAll('.themeMoonIcon').forEach(el => el.classList.toggle('hidden', isDarkMode));
         }
@@ -1154,15 +1099,12 @@
             localStorage.setItem(LS_THEME_KEY, isDarkMode ? 'dark' : 'light');
             applyThemeUIState();
             renderAllViews();
-            if (!document.getElementById('viewBtcLab').classList.contains('hidden')) {
-                renderBtcLab();
-            }
+            if (!document.getElementById('viewBtcLab').classList.contains('hidden')) renderBtcLab();
         }
 
         function updateDemoBannerState() {
             const banner = document.getElementById('demoModeBanner');
-            if (!banner) return;
-            banner.classList.toggle('hidden', !isDemoMode);
+            if (banner) banner.classList.toggle('hidden', !isDemoMode);
         }
 
         function markAsUserOwnedData() {
@@ -1197,7 +1139,9 @@
         }
 
         function toEur(amount, currency) {
-            return currency === 'USD' ? amount / (eurUsdRate || 1.09) : amount;
+            if (currency === 'USD') return amount / (eurUsdRate || 1.09);
+            if (currency === 'GBP') return amount * (gbpEurRate || 1.19);
+            return amount;
         }
 
         function formatEUR(val, decimals = 0) {
@@ -1219,7 +1163,7 @@
         }
 
         function formatNativePrice(val, currency = 'EUR', decimals = 2) {
-            const sym = currency === 'USD' ? '$' : '€';
+            const sym = currency === 'USD' ? '$' : currency === 'GBP' ? '£' : '€';
             if (privacyMode) return `${sym} ••••`;
             if (val === null || val === undefined || isNaN(val)) return `${sym} 0`;
             return `${sym} ` + Number(val).toLocaleString('nl-NL', {
@@ -1245,7 +1189,7 @@
             toast.className = `pointer-events-auto border px-4 py-3 rounded-xl shadow-xl text-xs font-medium flex items-center justify-between gap-3 ${styles[type] || styles.info}`;
             toast.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="opacity-60 hover:opacity-100 cursor-pointer">✕</button>`;
             container.appendChild(toast);
-            setTimeout(() => toast.remove(), 4500);
+            setTimeout(() => toast.remove(), 5000);
         }
 
         function quickAddTx() {
@@ -1255,9 +1199,6 @@
             document.getElementById('txTickerInput').focus();
         }
 
-        // ============================================================
-        // 3. LOKALE INSTELLINGEN & LIVE KOERS-ENGINE
-        // ============================================================
         function loadLocalSettings() {
             try {
                 const cfg = JSON.parse(localStorage.getItem(LS_CFG_KEY) || '{}');
@@ -1296,7 +1237,11 @@
             const todayIso = new Date().toISOString().slice(0, 10);
             let updatedAny = false;
 
-            const cryptoMap = { BTC: 'bitcoin', ETH: 'ethereum', SOL: 'solana', ADA: 'cardano', XRP: 'ripple', LINK: 'chainlink' };
+            const cryptoMap = {
+                BTC: 'bitcoin', ETH: 'ethereum', SOL: 'solana',
+                ADA: 'cardano', XRP: 'ripple', LINK: 'chainlink',
+                DOT: 'polkadot', DOGE: 'dogecoin', AVAX: 'avalanche-2'
+            };
             const activeCryptoTickers = Object.keys(assetDatabase).filter(t => cryptoMap[t]);
 
             if (activeCryptoTickers.length > 0) {
@@ -1370,9 +1315,6 @@
             }
         }
 
-        // ============================================================
-        // 4. HISTORISCHE DATA & RISK METRIC ENGINE (0.00 - 1.00)
-        // ============================================================
         function seededRandom(seed) {
             let s = seed % 2147483647;
             if (s <= 0) s += 2147483646;
@@ -1392,7 +1334,7 @@
                     const t = s / steps;
                     const currentMs = d1.getTime() + t * (d2.getTime() - d1.getTime());
                     const dateIso = new Date(currentMs).toISOString().slice(0, 10);
-                    const baseLog = Math.log(p1) * (1 - t) + Math.log(p2) * t;
+                    const baseLog = Math.log(Math.max(0.0001, p1)) * (1 - t) + Math.log(Math.max(0.0001, p2)) * t;
                     const envelope = Math.sin(t * Math.PI);
                     const noise = (rand() - 0.5) * 2 * dailyVolatility * envelope;
                     series.push({ date: dateIso, price: Math.exp(baseLog + noise) });
@@ -1449,7 +1391,7 @@
                 const min52 = Math.min(...w52.map(x => x.price));
                 const max52 = Math.max(...w52.map(x => x.price));
 
-                const maRatio = pt.price / ma200;
+                const maRatio = ma200 > 0 ? pt.price / ma200 : 1;
                 const maScore = Math.min(1, Math.max(0, (maRatio - 0.72) / 0.68));
                 const rangeScore = max52 > min52 ? (pt.price - min52) / (max52 - min52) : 0.5;
                 const risk = Math.min(0.98, Math.max(0.02, 0.60 * maScore + 0.40 * rangeScore));
@@ -1461,8 +1403,8 @@
             if (explicitCat && ['ETF', 'STOCK', 'CRYPTO'].includes(explicitCat)) return explicitCat;
             const t = (ticker || '').toUpperCase();
             const n = (name || '').toLowerCase();
-            if (source === 'Crypto Wallet' || ['BTC', 'ETH', 'SOL', 'ADA', 'XRP', 'LINK', 'DOT', 'AVAX'].includes(t)) return 'CRYPTO';
-            if (['VWCE', 'IWDA', 'SXR8', 'CSPX', 'VUSA', 'EQQQ', 'EMIM', 'IEMA', 'VHYL', 'TDIV'].includes(t) || n.includes('etf') || n.includes('vanguard') || n.includes('ishares') || n.includes('msci')) return 'ETF';
+            if (source === 'Crypto Wallet' || ['BTC', 'ETH', 'SOL', 'ADA', 'XRP', 'LINK', 'DOT', 'DOGE', 'AVAX'].includes(t)) return 'CRYPTO';
+            if (['VWCE', 'IWDA', 'SXR8', 'CSPX', 'VUSA', 'EQQQ', 'EMIM', 'IEMA', 'VHYL', 'TDIV', 'JEDI', 'NATO', 'DAPP'].includes(t) || n.includes('etf') || n.includes('ucits') || n.includes('vanguard') || n.includes('ishares') || n.includes('vaneck') || n.includes('msci')) return 'ETF';
             return 'STOCK';
         }
 
@@ -1516,16 +1458,18 @@
             const cat = classifyAssetCategory(cleanTicker, name, source, explicitCat);
             if (assetDatabase[cleanTicker]) {
                 if (explicitCat) assetDatabase[cleanTicker].category = explicitCat;
+                if (name && assetDatabase[cleanTicker].name === cleanTicker) assetDatabase[cleanTicker].name = name;
                 return cleanTicker;
             }
+            const safeRef = Math.max(0.0001, referencePrice || 10);
             const todayIso = '2026-12-07';
             const startIso = txDate < '2022-01-01' ? txDate : '2022-01-01';
             const anchors = [
-                [startIso, referencePrice * 0.72],
-                ['2023-06-15', referencePrice * 0.84],
-                ['2024-07-15', referencePrice * 1.08],
-                [txDate, referencePrice],
-                [todayIso, referencePrice * 1.04]
+                [startIso, safeRef * 0.72],
+                ['2023-06-15', safeRef * 0.84],
+                ['2024-07-15', safeRef * 1.08],
+                [txDate, safeRef],
+                [todayIso, safeRef * 1.04]
             ].sort((a, b) => a[0].localeCompare(b[0]));
 
             const history = computeUniversalAssetRisk(generatePriceSeriesFromAnchors(anchors, cleanTicker.charCodeAt(0) * 19, 0.025));
@@ -1577,7 +1521,7 @@
                     if (Array.isArray(parsed)) {
                         transactions = parsed;
                         for (const tx of transactions) {
-                            ensureAssetExists(tx.ticker, tx.ticker, tx.source, tx.price, tx.date, tx.currency || 'EUR');
+                            ensureAssetExists(tx.ticker, tx.assetName || tx.ticker, tx.source, tx.price, tx.date, tx.currency || 'EUR');
                         }
                         return;
                     }
@@ -1602,31 +1546,12 @@
         }
 
         function getRiskBadgeMeta(risk) {
-            if (risk <= 0.30) return {
-                signal: 'Koopzone', shortLabel: 'Laag',
-                pillClass: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400',
-                dotColor: '#10b981'
-            };
-            if (risk <= 0.55) return {
-                signal: 'Neutraal / DCA', shortLabel: 'Neutraal',
-                pillClass: 'bg-indigo-500/12 text-indigo-600 dark:text-indigo-400',
-                dotColor: '#6366f1'
-            };
-            if (risk <= 0.75) return {
-                signal: 'Verhoogd', shortLabel: 'Verhoogd',
-                pillClass: 'bg-amber-500/12 text-amber-600 dark:text-amber-400',
-                dotColor: '#f59e0b'
-            };
-            return {
-                signal: 'Winst nemen', shortLabel: 'Hoog',
-                pillClass: 'bg-rose-500/12 text-rose-600 dark:text-rose-400',
-                dotColor: '#f43f5e'
-            };
+            if (risk <= 0.30) return { signal: 'Koopzone', shortLabel: 'Laag', pillClass: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400' };
+            if (risk <= 0.55) return { signal: 'Neutraal / DCA', shortLabel: 'Neutraal', pillClass: 'bg-indigo-500/12 text-indigo-600 dark:text-indigo-400' };
+            if (risk <= 0.75) return { signal: 'Verhoogd', shortLabel: 'Verhoogd', pillClass: 'bg-amber-500/12 text-amber-600 dark:text-amber-400' };
+            return { signal: 'Winst nemen', shortLabel: 'Hoog', pillClass: 'bg-rose-500/12 text-rose-600 dark:text-rose-400' };
         }
 
-        // ============================================================
-        // 5. COMMAND CENTER, REBALANCE, PDT & PORTEFEUILLE RENDERING
-        // ============================================================
         function computePortfolioPositions() {
             const posMap = {};
             const sortedTx = [...transactions].sort((a, b) => a.date.localeCompare(b.date));
@@ -1711,7 +1636,6 @@
             const weightedRisk = totalValue > 0 ? weightedRiskSum / totalValue : 0;
             const riskMeta = getRiskBadgeMeta(weightedRisk);
 
-            // 1. Command Center Hero
             document.getElementById('heroTotalValue').innerHTML = formatHeroEUR(totalValue);
             document.getElementById('heroNetInvestedText').textContent = `Netto inleg: ${formatEUR(totalCost, 0)}`;
 
@@ -1727,20 +1651,14 @@
             rTag.className = `px-1.5 py-0.5 rounded text-[10px] font-semibold ${riskMeta.pillClass}`;
             document.getElementById('heroAnnualDivValue').textContent = formatEUR(totalExpectedAnnualDiv, 0);
 
-            // 2. Groeigrafiek + Box 3
             renderPortfolioGrowthAndBox3(totalValue);
-
-            // 3. Rebalance & Bento Kaarten
             const rebalSummary = renderRebalancePlanner(positions, totalValue);
             renderCommandCenterBentos(positions, totalValue, totalCost, weightedRisk, riskMeta, totalExpectedAnnualDiv, totalDividends, totalFees, rebalSummary);
-
-            // 4. PDT Panel (Dividend Breakdown + Kosten + Vermogensdoel)
             renderDividendBreakdownTable(positions);
             renderPdtCostBreakdown(totalUnrealized, totalRealized, totalDividends, totalFees, trueNetReturnEur);
             renderWealthGoalProgress(totalValue, totalFees);
-
-            // 5. Portefeuille Tab
             renderPortfolioTable(positions);
+
             if (positions.length > 0 && !positions.some(p => p.ticker === selectedTicker)) {
                 selectedTicker = positions[0].ticker;
             }
@@ -1783,7 +1701,7 @@
             }
             if (wBadge) {
                 wBadge.textContent = `${weightedRisk.toFixed(2)} · ${riskMeta.signal}`;
-                wBadge.className = `px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ${riskMeta.pillClass}`;
+                wBadge.className = `px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums whitespace-nowrap ${riskMeta.pillClass}`;
             }
 
             const yocPct = totalCost > 0 ? (annualDiv / totalCost) * 100 : 0;
@@ -2008,7 +1926,6 @@
             }, { responsive: true, displayModeBar: false });
         }
 
-        // Doel-Allocatie & Rebalance Planner
         function loadTargetAllocations() {
             try {
                 const saved = JSON.parse(localStorage.getItem(LS_TARGET_ALLOC_KEY) || 'null');
@@ -2060,12 +1977,12 @@
             const fullBtn = document.getElementById('rebalModeFull');
             const depWrap = document.getElementById('newDepositWrapper');
             if (mode === 'buyOnly') {
-                buyBtn.className = 'px-2.5 py-1 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer transition-colors';
-                fullBtn.className = 'px-2.5 py-1 rounded-lg font-medium text-sub hover:text-main cursor-pointer transition-colors';
+                buyBtn.className = 'h-7 px-3 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer transition-colors whitespace-nowrap';
+                fullBtn.className = 'h-7 px-3 rounded-lg font-medium text-sub hover:text-main cursor-pointer transition-colors whitespace-nowrap';
                 depWrap.classList.remove('opacity-40', 'pointer-events-none');
             } else {
-                fullBtn.className = 'px-2.5 py-1 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer transition-colors';
-                buyBtn.className = 'px-2.5 py-1 rounded-lg font-medium text-sub hover:text-main cursor-pointer transition-colors';
+                fullBtn.className = 'h-7 px-3 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer transition-colors whitespace-nowrap';
+                buyBtn.className = 'h-7 px-3 rounded-lg font-medium text-sub hover:text-main cursor-pointer transition-colors whitespace-nowrap';
                 depWrap.classList.add('opacity-40', 'pointer-events-none');
             }
             renderAllViews();
@@ -2085,10 +2002,10 @@
             if (sumBadge) {
                 sumBadge.textContent = `Som: ${sumTarget}%`;
                 if (sumTarget === 100) {
-                    sumBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/12 text-emerald-500';
+                    sumBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/12 text-emerald-500 whitespace-nowrap';
                     normBtn.classList.add('hidden');
                 } else {
-                    sumBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-500';
+                    sumBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-500 whitespace-nowrap';
                     normBtn.classList.remove('hidden');
                 }
             }
@@ -2126,13 +2043,13 @@
                 const delta = actions[c];
                 if (delta >= 5) {
                     badge.textContent = `+ ${formatEUR(delta, 0)} bijkopen`;
-                    badge.className = 'px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums bg-emerald-500/12 text-emerald-500';
+                    badge.className = 'px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums bg-emerald-500/12 text-emerald-500 whitespace-nowrap';
                 } else if (delta <= -5 && rebalanceMode === 'full') {
                     badge.textContent = `- ${formatEUR(Math.abs(delta), 0)} afbouwen`;
-                    badge.className = 'px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums bg-rose-500/12 text-rose-500';
+                    badge.className = 'px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums bg-rose-500/12 text-rose-500 whitespace-nowrap';
                 } else {
                     badge.textContent = 'Op koers';
-                    badge.className = 'px-2 py-0.5 rounded-md text-[11px] font-semibold text-sub';
+                    badge.className = 'px-2 py-0.5 rounded-md text-[11px] font-semibold text-sub whitespace-nowrap';
                 }
             }
 
@@ -2151,8 +2068,10 @@
                 BTC: 'bg-amber-500/15 text-amber-500',
                 ETH: 'bg-indigo-500/15 text-indigo-400',
                 VWCE: 'bg-emerald-500/15 text-emerald-500',
+                VUSA: 'bg-emerald-500/15 text-emerald-500',
                 ASML: 'bg-sky-500/15 text-sky-400',
-                NVDA: 'bg-lime-500/15 text-lime-500'
+                NVDA: 'bg-lime-500/15 text-lime-500',
+                MSTR: 'bg-orange-500/15 text-orange-400'
             };
             return map[ticker] || 'bg-purple-500/15 text-purple-400';
         }
@@ -2200,18 +2119,18 @@
                     <td class="py-3.5 pr-3">
                         <div class="flex items-center gap-3">
                             <div class="w-9 h-9 rounded-full ${avatarStyle} flex items-center justify-center text-xs font-extrabold shrink-0">
-                                ${p.ticker.slice(0, 3)}
+                                ${p.ticker.slice(0, 4)}
                             </div>
                             <div class="min-w-0">
-                                <div class="font-bold text-main text-sm truncate">${p.name}</div>
+                                <div class="font-bold text-main text-sm truncate max-w-[180px] sm:max-w-[240px]">${p.name}</div>
                                 <div class="text-[11px] text-dim tabular-nums">${p.ticker} • ${p.qty.toLocaleString('nl-NL', { maximumFractionDigits: 4 })} st.</div>
                             </div>
                         </div>
                     </td>
-                    <td class="py-3.5 px-3 text-right tabular-nums text-xs text-sub">
+                    <td class="py-3.5 px-3 text-right tabular-nums text-xs text-sub whitespace-nowrap">
                         ${formatNativePrice(p.currentPriceNative, p.currency, p.currentPriceNative < 10 ? 3 : 2)}
                     </td>
-                    <td class="py-3.5 px-3 text-right tabular-nums">
+                    <td class="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
                         <div class="font-bold text-main text-sm">${formatEUR(p.marketValue, 0)}</div>
                         <div class="text-[11px] font-semibold ${pnlColor}">
                             ${isProfit ? '+' : ''}${formatEUR(p.unrealizedPnL, 0)} (${isProfit ? '+' : ''}${p.returnPct.toFixed(1)}%)
@@ -2228,7 +2147,7 @@
                         </div>
                     </td>
                     <td class="py-3.5 pl-3 text-right">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${riskMeta.pillClass}">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums whitespace-nowrap ${riskMeta.pillClass}">
                             ${p.risk.toFixed(2)} <span class="hidden sm:inline font-medium">· ${riskMeta.shortLabel}</span>
                         </span>
                     </td>
@@ -2243,8 +2162,8 @@
                 const btn = document.getElementById(`filter-${id}`);
                 if (!btn) return;
                 btn.className = id === f
-                    ? 'px-2.5 py-1 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer'
-                    : 'px-2.5 py-1 rounded-lg font-medium text-sub hover:text-main cursor-pointer';
+                    ? 'h-7 px-3 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer whitespace-nowrap'
+                    : 'h-7 px-3 rounded-lg font-medium text-sub hover:text-main cursor-pointer whitespace-nowrap';
             });
             renderAllViews();
         }
@@ -2261,8 +2180,8 @@
                 const btn = document.getElementById(`pfPeriod-${p}`);
                 if (!btn) return;
                 btn.className = p === period
-                    ? 'px-2 py-1 rounded-md font-semibold bg-indigo-600 text-white cursor-pointer'
-                    : 'px-2 py-1 rounded-md font-medium text-sub hover:text-main cursor-pointer';
+                    ? 'h-6 px-2.5 rounded-md font-semibold bg-indigo-600 text-white cursor-pointer'
+                    : 'h-6 px-2.5 rounded-md font-medium text-sub hover:text-main cursor-pointer';
             });
             renderAssetDetailCharts(selectedTicker);
         }
@@ -2279,7 +2198,7 @@
 
             const latest = asset.history[asset.history.length - 1];
             const cur = asset.currency || 'EUR';
-            const sym = cur === 'USD' ? '$' : '€';
+            const sym = cur === 'USD' ? '$' : cur === 'GBP' ? '£' : '€';
             const positions = computePortfolioPositions();
             const pos = positions.find(p => p.ticker === ticker);
             const riskMeta = getRiskBadgeMeta(latest.risk);
@@ -2291,7 +2210,7 @@
 
             const riskBadge = document.getElementById('detailAssetRiskBadge');
             riskBadge.textContent = `Risk: ${latest.risk.toFixed(2)} · ${riskMeta.signal}`;
-            riskBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums ${riskMeta.pillClass}`;
+            riskBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums whitespace-nowrap ${riskMeta.pillClass}`;
 
             document.getElementById('detailQtyVal').textContent = pos ? pos.qty.toLocaleString('nl-NL', { maximumFractionDigits: 4 }) : '0';
             document.getElementById('detailInvestedVal').textContent = pos ? formatEUR(pos.costBasis, 0) : '€ 0';
@@ -2366,17 +2285,16 @@
             }, { responsive: true, displayModeBar: false });
         }
 
-        // BTC Cowen Risk Lab
         function setBtcLabMode(mode) {
             btcLabMode = mode;
             const cowenBtn = document.getElementById('modeCowenBtn');
             const hybridBtn = document.getElementById('modeHybridBtn');
             if (mode === 'cowen') {
-                cowenBtn.className = 'px-3.5 py-1.5 rounded-[10px] font-semibold bg-indigo-600 text-white cursor-pointer transition-all';
-                hybridBtn.className = 'px-3.5 py-1.5 rounded-[10px] font-medium text-sub hover:text-main cursor-pointer transition-all';
+                cowenBtn.className = 'h-8 px-3.5 rounded-[9px] font-semibold bg-indigo-600 text-white cursor-pointer transition-all whitespace-nowrap';
+                hybridBtn.className = 'h-8 px-3.5 rounded-[9px] font-medium text-sub hover:text-main cursor-pointer transition-all whitespace-nowrap';
             } else {
-                hybridBtn.className = 'px-3.5 py-1.5 rounded-[10px] font-semibold bg-indigo-600 text-white cursor-pointer transition-all';
-                cowenBtn.className = 'px-3.5 py-1.5 rounded-[10px] font-medium text-sub hover:text-main cursor-pointer transition-all';
+                hybridBtn.className = 'h-8 px-3.5 rounded-[9px] font-semibold bg-indigo-600 text-white cursor-pointer transition-all whitespace-nowrap';
+                cowenBtn.className = 'h-8 px-3.5 rounded-[9px] font-medium text-sub hover:text-main cursor-pointer transition-all whitespace-nowrap';
             }
             if (assetDatabase.BTC) {
                 assetDatabase.BTC.history.forEach(pt => {
@@ -2392,8 +2310,8 @@
                 const btn = document.getElementById(`labPeriod-${id}`);
                 if (!btn) return;
                 btn.className = id === p
-                    ? 'px-2.5 py-1 rounded-md font-semibold bg-indigo-600 text-white cursor-pointer'
-                    : 'px-2.5 py-1 rounded-md font-medium text-sub hover:text-main cursor-pointer';
+                    ? 'h-6 px-2.5 rounded-md font-semibold bg-indigo-600 text-white cursor-pointer whitespace-nowrap'
+                    : 'h-6 px-2.5 rounded-md font-medium text-sub hover:text-main cursor-pointer whitespace-nowrap';
             });
             renderBtcLab();
         }
@@ -2412,7 +2330,7 @@
             document.getElementById('labCurrentRisk').textContent = activeRisk.toFixed(2);
             const badge = document.getElementById('labRiskBadge');
             badge.textContent = riskMeta.signal;
-            badge.className = `px-2 py-0.5 rounded-full text-[11px] font-semibold ${riskMeta.pillClass}`;
+            badge.className = `px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${riskMeta.pillClass}`;
             document.getElementById('labModelTag').textContent = btcLabMode === 'hybrid'
                 ? 'Model: 72% Regressie + 28% MVRV'
                 : 'Model: Puur Prijs & Tijd (Cowen-stijl)';
@@ -2527,22 +2445,9 @@
             document.getElementById('simAlpha').textContent = `${alpha >= 0 ? '+' : ''}${alpha.toFixed(0)}%`;
         }
 
-        // ============================================================
-        // 6. NAVIGATIE & TRANSACTIEBEHEER (4 TABS + BACKUP)
-        // ============================================================
         function switchMainTab(tab) {
-            const views = {
-                command: 'viewCommand',
-                overview: 'viewOverview',
-                btclab: 'viewBtcLab',
-                settings: 'viewSettings'
-            };
-            const btns = {
-                command: 'tabBtnCommand',
-                overview: 'tabBtnOverview',
-                btclab: 'tabBtnBtcLab',
-                settings: 'tabBtnSettings'
-            };
+            const views = { command: 'viewCommand', overview: 'viewOverview', btclab: 'viewBtcLab', settings: 'viewSettings' };
+            const btns = { command: 'tabBtnCommand', overview: 'tabBtnOverview', btclab: 'tabBtnBtcLab', settings: 'tabBtnSettings' };
 
             Object.keys(views).forEach(k => {
                 const viewEl = document.getElementById(views[k]);
@@ -2550,10 +2455,10 @@
                 if (!viewEl || !btnEl) return;
                 if (k === tab) {
                     viewEl.classList.remove('hidden');
-                    btnEl.className = 'px-3.5 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm flex items-center gap-1.5';
+                    btnEl.className = 'h-8 px-3.5 rounded-[9px] text-xs font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm whitespace-nowrap inline-flex items-center gap-1.5';
                 } else {
                     viewEl.classList.add('hidden');
-                    btnEl.className = 'px-3.5 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-semibold transition-all cursor-pointer text-sub hover:text-main flex items-center gap-1.5';
+                    btnEl.className = 'h-8 px-3.5 rounded-[9px] text-xs font-semibold transition-all cursor-pointer text-sub hover:text-main whitespace-nowrap inline-flex items-center gap-1.5';
                 }
             });
 
@@ -2676,6 +2581,7 @@
             showToast('Voorbeeldportefeuille hersteld.', 'success');
         }
 
+        // SLIMME DEGIRO CSV PARSER (REKENINGOVERZICHT & TRANSACTIES)
         function setupCsvDragAndDrop() {
             const dropZone = document.getElementById('csvDropZone');
             if (!dropZone) return;
@@ -2693,6 +2599,68 @@
             const file = e.target.files[0];
             if (file) processCsvFile(file);
             e.target.value = '';
+        }
+
+        function parseCsvLineRespectingQuotes(line, delimiter) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') { current += '"'; i++; }
+                    else inQuotes = !inQuotes;
+                } else if (ch === delimiter && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += ch;
+                }
+            }
+            result.push(current.trim());
+            return result;
+        }
+
+        function parseNlNumber(str) {
+            if (!str) return NaN;
+            let cleaned = String(str).replace(/[^\d.,-]/g, '');
+            if (!cleaned) return NaN;
+            if (cleaned.includes(',') && cleaned.includes('.')) {
+                cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+            } else if (cleaned.includes(',')) {
+                cleaned = cleaned.replace(',', '.');
+            }
+            return parseFloat(cleaned);
+        }
+
+        function resolveDegiroTicker(isin, productName) {
+            const cleanIsin = (isin || '').toUpperCase().trim();
+            const upperName = (productName || '').toUpperCase().trim();
+
+            const isinMap = {
+                'IE00BK5BQT80': 'VWCE', 'NL0010273215': 'ASML', 'US67066G1040': 'NVDA',
+                'US0378331005': 'AAPL', 'US5949181045': 'MSFT', 'US5949724083': 'MSTR',
+                'US02079K3059': 'GOOGL', 'US64110L1061': 'NFLX', 'US88160R1014': 'TSLA',
+                'US70450Y1038': 'PYPL', 'US36467W1099': 'GME', 'US36467W1172': 'GME',
+                'US00165C3025': 'AMC', 'US00165C1045': 'AMC', 'US92766K4031': 'SPCE',
+                'IE00B3XXRP09': 'VUSA', 'NL0011683594': 'TDIV', 'IE000YU9K6K2': 'JEDI',
+                'IE000OJ5TQP4': 'NATO', 'IE00BMDKNW35': 'DAPP', 'GB00B1YW4409': 'III',
+                'BE0974259880': 'DIE', 'NL0000009538': 'PHIA', 'US2546871060': 'DIS',
+                'NL0000440311': 'HOLCO', 'US2372661015': 'DAR', 'US4627261005': 'IRBT',
+                'US5006921085': 'KOSS', 'US0758961009': 'BBBYQ'
+            };
+            if (cleanIsin && isinMap[cleanIsin]) return isinMap[cleanIsin];
+
+            const nameMap = {
+                'BITCOIN': 'BTC', 'ETHEREUM': 'ETH', 'CARDANO': 'ADA',
+                'SOLANA': 'SOL', 'POLKADOT': 'DOT', 'DOGECOIN': 'DOGE', 'XRP': 'XRP'
+            };
+            if (nameMap[upperName]) return nameMap[upperName];
+
+            const skipWords = new Set(['THE', 'VANECK', 'VANGUARD', 'ISHARES', 'INC', 'CORP', 'HOLDINGS', 'GROUP', 'CLASS', 'PLC', 'NV', 'SA']);
+            const words = upperName.split(/[\s.,-]+/).map(w => w.replace(/[^A-Z0-9]/g, '')).filter(Boolean);
+            const meaningful = words.find(w => !skipWords.has(w) && w.length >= 2) || words[0] || 'ASSET';
+            return meaningful.slice(0, 6);
         }
 
         function processCsvFile(file) {
@@ -2720,68 +2688,173 @@
             if (lines.length < 2) return { imported: 0, skipped: 0 };
 
             const delimiter = lines[0].includes(';') ? ';' : ',';
-            const headers = lines[0].split(delimiter).map(h => h.replace(/^"|"$/g, '').trim().toLowerCase());
+            const headers = parseCsvLineRespectingQuotes(lines[0], delimiter).map(h => h.toLowerCase());
+
             const idxDate = headers.findIndex(h => h === 'datum' || h === 'date');
             const idxProduct = headers.findIndex(h => h === 'product');
             const idxIsin = headers.findIndex(h => h === 'isin');
+            const idxDesc = headers.findIndex(h => h === 'omschrijving' || h === 'description');
             const idxQty = headers.findIndex(h => h === 'aantal' || h === 'quantity');
             const idxPrice = headers.findIndex(h => h === 'koers' || h === 'price');
+            const idxMutatie = headers.findIndex(h => h === 'mutatie' || h === 'change');
+            const idxOrderId = headers.findIndex(h => h === 'order id' || h === 'orderid');
             const idxFee = headers.findIndex(h => h.includes('transactiekosten') || h.includes('kosten') || h.includes('fee'));
-            const idxCurrency = headers.findIndex((h, idx) => idx === idxPrice + 1 && (h === '' || h === 'valuta' || h === 'currency'));
 
-            if (idxDate === -1 || idxQty === -1 || idxPrice === -1) return { imported: -1, skipped: 0 };
+            if (idxDate === -1) return { imported: -1, skipped: 0 };
 
-            const isinToTicker = { 'IE00BK5BQT80': 'VWCE', 'NL0010273215': 'ASML', 'US67066G1040': 'NVDA', 'US0378331005': 'AAPL', 'US5949181045': 'MSFT' };
             const existingFingerprints = new Set(transactions.map(getTxFingerprint));
             let importedCount = 0, skippedDuplicates = 0;
 
-            for (let i = 1; i < lines.length; i++) {
-                const cols = lines[i].split(delimiter).map(c => c.replace(/^"|"$/g, '').trim());
-                if (cols.length <= Math.max(idxDate, idxQty, idxPrice)) continue;
+            if (idxDesc !== -1 && idxQty === -1) {
+                const feesByOrderId = {};
+                const parsedCandidates = [];
+                const divAggByKey = {};
 
-                let isoDate = cols[idxDate];
-                if (/^\d{2}-\d{2}-\d{4}$/.test(isoDate)) {
-                    const [d, m, y] = isoDate.split('-');
-                    isoDate = `${y}-${m}-${d}`;
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = parseCsvLineRespectingQuotes(lines[i], delimiter);
+                    if (cols.length <= idxDesc) continue;
+
+                    const productName = idxProduct !== -1 ? cols[idxProduct] : '';
+                    const isin = idxIsin !== -1 ? cols[idxIsin] : '';
+                    const desc = cols[idxDesc] || '';
+                    const orderId = idxOrderId !== -1 ? cols[idxOrderId] : '';
+                    const mutCur = idxMutatie !== -1 ? (cols[idxMutatie] || 'EUR') : 'EUR';
+                    const mutAmt = idxMutatie !== -1 ? parseNlNumber(cols[idxMutatie + 1]) : NaN;
+
+                    let isoDate = cols[idxDate];
+                    if (/^\d{2}-\d{2}-\d{4}$/.test(isoDate)) {
+                        const [d, m, y] = isoDate.split('-');
+                        isoDate = `${y}-${m}-${d}`;
+                    }
+
+                    if ((desc.includes('Transactiekosten') || desc.includes('Stamp Duty')) && orderId && !isNaN(mutAmt)) {
+                        feesByOrderId[orderId] = (feesByOrderId[orderId] || 0) + Math.abs(toEur(mutAmt, mutCur));
+                        continue;
+                    }
+
+                    if ((desc === 'Dividend' || desc === 'Dividendbelasting') && productName && !isNaN(mutAmt)) {
+                        const ticker = resolveDegiroTicker(isin, productName);
+                        const key = `${isoDate}|${ticker}|${mutCur}`;
+                        if (!divAggByKey[key]) divAggByKey[key] = { ticker, productName, date: isoDate, currency: mutCur, netAmt: 0 };
+                        divAggByKey[key].netAmt += mutAmt;
+                        continue;
+                    }
                 }
 
-                const isin = idxIsin !== -1 ? cols[idxIsin].toUpperCase() : '';
-                const productName = idxProduct !== -1 ? cols[idxProduct] : isin;
-                const isDivRow = (productName || '').toLowerCase().includes('dividend');
+                const orderRegex = /(Koop|Verkoop)\s+([\d.,]+)\s+@\s+([\d.,]+)\s+([A-Z]{3})/i;
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = parseCsvLineRespectingQuotes(lines[i], delimiter);
+                    if (cols.length <= idxDesc) continue;
 
-                const rawQty = parseFloat(cols[idxQty].replace(',', '.'));
-                const rawPrice = parseFloat(cols[idxPrice].replace(',', '.'));
-                const rawFee = idxFee !== -1 ? Math.abs(parseFloat((cols[idxFee] || '0').replace(',', '.')) || 0) : 0;
+                    const productName = idxProduct !== -1 ? cols[idxProduct] : '';
+                    const isin = idxIsin !== -1 ? cols[idxIsin] : '';
+                    const desc = cols[idxDesc] || '';
+                    const orderId = idxOrderId !== -1 ? cols[idxOrderId] : '';
+                    if (!productName || desc.startsWith('SPLIT AANPASSING')) continue;
 
-                if (!isDivRow && (isNaN(rawQty) || rawQty === 0 || isNaN(rawPrice) || rawPrice <= 0)) continue;
+                    const match = desc.match(orderRegex);
+                    if (!match) continue;
 
-                const detectedCur = (idxCurrency !== -1 && cols[idxCurrency] === 'USD') || isin.startsWith('US') ? 'USD' : 'EUR';
+                    let isoDate = cols[idxDate];
+                    if (/^\d{2}-\d{2}-\d{4}$/.test(isoDate)) {
+                        const [d, m, y] = isoDate.split('-');
+                        isoDate = `${y}-${m}-${d}`;
+                    }
 
-                let ticker = isinToTicker[isin];
-                if (!ticker) {
-                    const word = (productName || 'ASSET').split(/[\s-]+/)[0].replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-                    ticker = word.slice(0, 6) || 'ETF';
+                    const type = match[1].toLowerCase() === 'koop' ? 'BUY' : 'SELL';
+                    const qty = parseNlNumber(match[2]);
+                    let price = parseNlNumber(match[3]);
+                    let currency = match[4].toUpperCase();
+
+                    if (currency === 'GBX') {
+                        price = price / 100;
+                        currency = 'GBP';
+                    }
+
+                    if (isNaN(qty) || qty <= 0 || isNaN(price) || price < 0) continue;
+
+                    const ticker = resolveDegiroTicker(isin, productName);
+                    const feeEur = orderId && feesByOrderId[orderId] ? Number(feesByOrderId[orderId].toFixed(2)) : 0;
+
+                    parsedCandidates.push({
+                        id: 'csv-' + Date.now() + '-' + i,
+                        ticker,
+                        assetName: productName,
+                        date: isoDate,
+                        type,
+                        qty,
+                        price,
+                        fee: feeEur,
+                        currency,
+                        source: 'DEGIRO'
+                    });
                 }
 
-                const candidateTx = isDivRow ? {
-                    id: 'csv-' + Date.now() + '-' + i, ticker, date: isoDate,
-                    type: 'DIVIDEND', qty: 1, price: Math.abs(rawPrice || rawQty || 0),
-                    fee: rawFee, currency: detectedCur, source: 'DEGIRO'
-                } : {
-                    id: 'csv-' + Date.now() + '-' + i, ticker, date: isoDate,
-                    type: rawQty > 0 ? 'BUY' : 'SELL', qty: Math.abs(rawQty),
-                    price: rawPrice, fee: rawFee, currency: detectedCur, source: 'DEGIRO'
-                };
+                Object.values(divAggByKey).forEach((d, idx) => {
+                    if (d.netAmt > 0.01) {
+                        parsedCandidates.push({
+                            id: 'csv-div-' + Date.now() + '-' + idx,
+                            ticker: d.ticker,
+                            assetName: d.productName,
+                            date: d.date,
+                            type: 'DIVIDEND',
+                            qty: 1,
+                            price: Number(d.netAmt.toFixed(2)),
+                            fee: 0,
+                            currency: d.currency,
+                            source: 'DEGIRO'
+                        });
+                    }
+                });
 
-                if (candidateTx.price <= 0) continue;
+                for (const candidateTx of parsedCandidates) {
+                    const fp = getTxFingerprint(candidateTx);
+                    if (existingFingerprints.has(fp)) { skippedDuplicates++; continue; }
+                    existingFingerprints.add(fp);
+                    ensureAssetExists(candidateTx.ticker, candidateTx.assetName, 'DEGIRO', candidateTx.price, candidateTx.date, candidateTx.currency);
+                    transactions.push(candidateTx);
+                    importedCount++;
+                }
+            }
+            else if (idxQty !== -1 && idxPrice !== -1) {
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = parseCsvLineRespectingQuotes(lines[i], delimiter);
+                    if (cols.length <= Math.max(idxDate, idxQty, idxPrice)) continue;
 
-                const fp = getTxFingerprint(candidateTx);
-                if (existingFingerprints.has(fp)) { skippedDuplicates++; continue; }
+                    let isoDate = cols[idxDate];
+                    if (/^\d{2}-\d{2}-\d{4}$/.test(isoDate)) {
+                        const [d, m, y] = isoDate.split('-');
+                        isoDate = `${y}-${m}-${d}`;
+                    }
 
-                existingFingerprints.add(fp);
-                ensureAssetExists(ticker, productName, 'DEGIRO', candidateTx.price, isoDate, detectedCur);
-                transactions.push(candidateTx);
-                importedCount++;
+                    const isin = idxIsin !== -1 ? cols[idxIsin].toUpperCase() : '';
+                    const productName = idxProduct !== -1 ? cols[idxProduct] : isin;
+                    const rawQty = parseNlNumber(cols[idxQty]);
+                    const rawPrice = parseNlNumber(cols[idxPrice]);
+                    const rawFee = idxFee !== -1 ? Math.abs(parseNlNumber(cols[idxFee]) || 0) : 0;
+
+                    if (isNaN(rawQty) || rawQty === 0 || isNaN(rawPrice) || rawPrice <= 0) continue;
+
+                    const curCol = cols[idxPrice + 1] || '';
+                    const detectedCur = curCol === 'USD' || isin.startsWith('US') ? 'USD' : curCol === 'GBP' ? 'GBP' : 'EUR';
+                    const ticker = resolveDegiroTicker(isin, productName);
+
+                    const candidateTx = {
+                        id: 'csv-' + Date.now() + '-' + i, ticker, assetName: productName, date: isoDate,
+                        type: rawQty > 0 ? 'BUY' : 'SELL', qty: Math.abs(rawQty),
+                        price: rawPrice, fee: rawFee, currency: detectedCur, source: 'DEGIRO'
+                    };
+
+                    const fp = getTxFingerprint(candidateTx);
+                    if (existingFingerprints.has(fp)) { skippedDuplicates++; continue; }
+
+                    existingFingerprints.add(fp);
+                    ensureAssetExists(ticker, productName, 'DEGIRO', candidateTx.price, isoDate, detectedCur);
+                    transactions.push(candidateTx);
+                    importedCount++;
+                }
+            } else {
+                return { imported: -1, skipped: 0 };
             }
 
             if (importedCount > 0) {
@@ -2800,7 +2873,7 @@
             tbody.innerHTML = '';
 
             const filtered = [...transactions]
-                .filter(t => !query || t.ticker.includes(query) || t.source.toUpperCase().includes(query) || t.type.includes(query))
+                .filter(t => !query || t.ticker.includes(query) || (t.assetName || '').toUpperCase().includes(query) || t.source.toUpperCase().includes(query) || t.type.includes(query))
                 .sort((a, b) => b.date.localeCompare(a.date));
 
             if (filtered.length === 0) {
@@ -2820,16 +2893,16 @@
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-zinc-500/5';
                 tr.innerHTML = `
-                    <td class="py-3 pr-3 font-mono text-sub">${formatDateNL(tx.date)}</td>
-                    <td class="py-3 px-3 font-bold text-main">${tx.ticker} <span class="font-normal text-dim">(${tx.source})</span></td>
+                    <td class="py-3 pr-3 font-mono text-sub whitespace-nowrap">${formatDateNL(tx.date)}</td>
+                    <td class="py-3 px-3 font-bold text-main">${tx.ticker} <span class="font-normal text-dim">(${tx.assetName || tx.source})</span></td>
                     <td class="py-3 px-3">
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${badgeClass}">
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${badgeClass}">
                             ${badgeLabel}
                         </span>
                     </td>
                     <td class="py-3 px-3 text-right font-mono text-main">${isDiv ? '—' : tx.qty}</td>
-                    <td class="py-3 px-3 text-right font-mono text-main">${formatNativePrice(tx.price, tx.currency || assetDatabase[tx.ticker]?.currency || 'EUR', 2)}</td>
-                    <td class="py-3 px-3 text-right font-mono text-dim">${formatEUR(tx.fee || 0, 2)}</td>
+                    <td class="py-3 px-3 text-right font-mono text-main whitespace-nowrap">${formatNativePrice(tx.price, tx.currency || assetDatabase[tx.ticker]?.currency || 'EUR', 2)}</td>
+                    <td class="py-3 px-3 text-right font-mono text-dim whitespace-nowrap">${formatEUR(tx.fee || 0, 2)}</td>
                     <td class="py-3 pl-3 text-right space-x-2.5 whitespace-nowrap">
                         <button onclick="editTransaction('${tx.id}')" class="text-indigo-500 hover:text-indigo-400 font-semibold cursor-pointer">Bewerk</button>
                         <button onclick="deleteTransaction('${tx.id}')" class="text-rose-500 hover:text-rose-400 font-semibold cursor-pointer">Wis</button>
@@ -2866,7 +2939,7 @@
                     if (Array.isArray(parsed.transactions)) {
                         transactions = parsed.transactions;
                         for (const tx of transactions) {
-                            ensureAssetExists(tx.ticker, tx.ticker, tx.source, tx.price, tx.date, tx.currency || 'EUR');
+                            ensureAssetExists(tx.ticker, tx.assetName || tx.ticker, tx.source, tx.price, tx.date, tx.currency || 'EUR');
                         }
                         if (parsed.targetAllocations) {
                             targetAllocations = parsed.targetAllocations;
@@ -2894,9 +2967,6 @@
             event.target.value = '';
         }
 
-        // ============================================================
-        // 7. INITIALISATIE
-        // ============================================================
         window.addEventListener('DOMContentLoaded', async () => {
             applyThemeUIState();
             applyPrivacyUIState();
